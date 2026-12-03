@@ -10,14 +10,12 @@
       --bg-panel: #06100a;
       --bg-terminal: #040b07;
       --border-green: #144927;
-      --border-bright: #00ff66;
       --text-primary: #d4ffe4;
       --text-dim: #5c9973;
       --neon-green: #00ff66;
       --neon-cyan: #00e5ff;
       --neon-amber: #ffbe0b;
       --neon-pink: #ff2a85;
-      --neon-purple: #b5179e;
       --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
     }
 
@@ -48,11 +46,13 @@
       align-items: center;
       padding: 12px 20px;
       border-bottom: 1px solid var(--border-green);
-      background: rgba(4, 12, 7, 0.92);
+      background: rgba(4, 12, 7, 0.94);
       backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
       z-index: 30;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -81,8 +81,8 @@
 
     .header-metrics {
       display: flex;
-      gap: 14px;
-      font-size: 0.78rem;
+      gap: 10px;
+      font-size: 0.76rem;
       color: var(--text-dim);
       flex-wrap: wrap;
     }
@@ -90,7 +90,7 @@
     .metric-badge {
       padding: 4px 10px;
       border: 1px solid var(--border-green);
-      border-radius: 4px;
+      border-radius: 6px;
       background: rgba(0, 255, 102, 0.04);
     }
 
@@ -102,7 +102,7 @@
     .workspace {
       flex: 1;
       display: grid;
-      grid-template-columns: 1fr 380px;
+      grid-template-columns: 1fr 370px;
       gap: 14px;
       padding: 14px 20px 20px;
       max-width: 1600px;
@@ -126,10 +126,10 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      min-height: 400px;
+      min-height: 360px;
       background: #020503;
       border: 1px solid var(--border-green);
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: hidden;
       box-shadow: 0 0 30px rgba(0, 255, 102, 0.08);
     }
@@ -153,10 +153,8 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
-      background: radial-gradient(circle at center, rgba(6, 24, 14, 0.92), rgba(2, 6, 4, 0.98));
+      background: radial-gradient(circle at center, rgba(6, 24, 14, 0.94), rgba(2, 6, 4, 0.98));
       z-index: 10;
-      text-align: center;
-      padding: 20px;
     }
 
     .camera-placeholder.hidden {
@@ -164,16 +162,9 @@
     }
 
     .placeholder-title {
-      font-size: 1.15rem;
+      font-size: 1rem;
       color: var(--neon-green);
-      letter-spacing: 0.06em;
-    }
-
-    .placeholder-sub {
-      font-size: 0.82rem;
-      color: var(--text-dim);
-      max-width: 440px;
-      line-height: 1.5;
+      letter-spacing: 0.08em;
     }
 
     .hud-overlay {
@@ -185,28 +176,36 @@
       justify-content: space-between;
       pointer-events: none;
       z-index: 5;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .hud-tag {
-      background: rgba(3, 10, 6, 0.78);
+      background: rgba(3, 10, 6, 0.82);
       border: 1px solid rgba(0, 255, 102, 0.35);
       padding: 5px 10px;
-      border-radius: 4px;
+      border-radius: 6px;
       color: var(--neon-green);
       backdrop-filter: blur(4px);
     }
 
-    .controls-bar {
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-green);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .controls-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
       justify-content: space-between;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-green);
-      border-radius: 8px;
-      padding: 10px 14px;
     }
 
     .btn-group {
@@ -216,11 +215,43 @@
       align-items: center;
     }
 
+    .slider-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 255, 102, 0.04);
+      border: 1px solid var(--border-green);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .slider-control label {
+      color: var(--neon-cyan);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .slider-control input[type="range"] {
+      flex: 1;
+      accent-color: var(--neon-green);
+      cursor: pointer;
+    }
+
+    .slider-control span {
+      color: var(--neon-amber);
+      font-weight: 700;
+      min-width: 38px;
+      text-align: right;
+    }
+
     button {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
-      padding: 7px 12px;
-      border-radius: 5px;
+      font-size: 0.76rem;
+      padding: 8px 12px;
+      border-radius: 6px;
       border: 1px solid var(--border-green);
       background: rgba(0, 255, 102, 0.06);
       color: var(--text-primary);
@@ -266,11 +297,11 @@
     .terminal-panel {
       background: var(--bg-terminal);
       border: 1px solid var(--border-green);
-      border-radius: 8px;
+      border-radius: 10px;
       display: flex;
       flex-direction: column;
-      height: calc(100vh - 86px);
-      min-height: 480px;
+      height: calc(100vh - 88px);
+      min-height: 460px;
       overflow: hidden;
     }
 
@@ -299,7 +330,7 @@
       flex: 1;
       padding: 12px 14px;
       overflow-y: auto;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       line-height: 1.55;
       display: flex;
       flex-direction: column;
@@ -317,7 +348,7 @@
 
     .log-line {
       word-break: break-word;
-      border-left: 2px solid transparent;
+      border-left: 2px solid rgba(0, 255, 102, 0.25);
       padding-left: 8px;
     }
 
@@ -346,13 +377,20 @@
     .modal-card {
       background: var(--bg-panel);
       border: 1px solid var(--neon-green);
-      border-radius: 8px;
+      border-radius: 10px;
       max-width: 720px;
       width: 100%;
       padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      box-shadow: 0 0 32px rgba(0, 255, 102, 0.16);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .modal-card video {
@@ -360,6 +398,13 @@
       border-radius: 6px;
       border: 1px solid var(--border-green);
       background: #000;
+      max-height: 60vh;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
     }
   </style>
 </head>
@@ -367,13 +412,13 @@
   <header>
     <div class="brand">
       <div class="status-dot"></div>
-      <span>GESTURE_REACTION_CAM // OCI_LAB</span>
+      <span>GESTURE_REACTION_CAM // OCI_CUSTOM_LAB</span>
     </div>
     <div class="header-metrics">
       <div class="metric-badge">FPS: <span id="fpsCounter">0</span></div>
       <div class="metric-badge">FACES: <span id="faceCounter">0</span></div>
       <div class="metric-badge">HANDS: <span id="handCounter">0</span></div>
-      <div class="metric-badge">NOSE_SLIM: <span id="noseRatioLabel">40%</span></div>
+      <div class="metric-badge">NOSE_ALAR: <span id="noseRatioLabel">-20%</span></div>
     </div>
   </header>
 
@@ -385,31 +430,38 @@
 
         <div class="hud-overlay">
           <div class="hud-tag" id="activeGestureHud">STATE: IDLE_SCANNING</div>
-          <div class="hud-tag" id="beautyHud">SHADER: FRESH_SKIN + NOSE_SLIM(-40%)</div>
+          <div class="hud-tag" id="beautyHud">SHADER: FRESH_SKIN + NOSE_ALAR(-20%)</div>
         </div>
 
         <div class="camera-placeholder" id="cameraPlaceholder">
-          <div class="placeholder-title">[ SYSTEM_READY // MULTI_USER_VISION ]</div>
-          <div class="placeholder-sub">
-            Deteksi multi-wajah & multi-tangan aktif. Tunjukkan jempol ke bawah, hati dua tangan, atau simbol metal ke kamera.
-          </div>
+          <div class="placeholder-title">[ CAMERA_OFFLINE ]</div>
           <button class="primary" id="startCameraHeroBtn">AKTIFKAN KAMERA</button>
         </div>
       </div>
 
-      <div class="controls-bar">
-        <div class="btn-group">
-          <button class="primary" id="toggleCameraBtn">MULAI KAMERA</button>
-          <button class="active-toggle" id="toggleBeautyBtn">FILTER WAJAH: ON</button>
-          <button class="active-toggle" id="toggleSkeletonBtn">SKELETON: ON</button>
-          <button class="active-toggle" id="toggleSoundBtn">AUDIO FX: ON</button>
+      <div class="controls-panel">
+        <div class="controls-row">
+          <div class="btn-group">
+            <button class="primary" id="toggleCameraBtn">MULAI KAMERA</button>
+            <button class="active-toggle" id="toggleBeautyBtn">FILTER WAJAH: ON</button>
+            <button class="active-toggle" id="toggleSkeletonBtn">SKELETON: ON</button>
+            <button class="active-toggle" id="toggleSoundBtn">AUDIO FX: ON</button>
+          </div>
+
+          <div class="btn-group">
+            <button id="simRainBtn">SIM: HUJAN</button>
+            <button id="simHeartBtn">SIM: HATI</button>
+            <button id="simDiscoBtn">SIM: DISKO</button>
+            <button id="recordBtn">REKAM VIDEO</button>
+          </div>
         </div>
 
-        <div class="btn-group">
-          <button id="simRainBtn" title="Simulasi Hujan & Petir (5d)">SIM: HUJAN</button>
-          <button id="simHeartBtn" title="Simulasi Hati 2 Tangan (1d)">SIM: HATI</button>
-          <button id="simDiscoBtn" title="Simulasi DJ Diskotik 3D (5d)">SIM: DISKO</button>
-          <button id="recordBtn">REKAM VIDEO</button>
+        <div class="controls-row">
+          <div class="slider-control">
+            <label for="noseAlarSlider">PENGECIL CUPING HIDUNG (ALA NASI):</label>
+            <input type="range" id="noseAlarSlider" min="0" max="60" value="20" />
+            <span id="noseSliderValue">20%</span>
+          </div>
         </div>
       </div>
     </section>
@@ -425,18 +477,30 @@
 
   <div class="modal-backdrop" id="previewModal">
     <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span style="color:var(--neon-green);font-weight:700;">RECORDING_OUTPUT.WEBM</span>
+      <div class="modal-header">
+        <span style="color:var(--neon-green);font-weight:700;">RECORDING_PREVIEW.WEBM</span>
         <button id="closeModalBtn">TUTUP</button>
       </div>
-      <video id="recordedVideoPreview" controls></video>
-      <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <video id="recordedVideoPreview" controls autoplay loop></video>
+      <div class="modal-actions">
         <a id="downloadVideoLink" download="gesture_reaction_oci.webm" style="text-decoration:none;">
-          <button class="primary">UNDUH VIDEO</button>
+          <button class="primary">UNDUH VIDEO (.WEBM)</button>
         </a>
       </div>
     </div>
   </div>
+
+  <script>
+    // Filter pesan log INFO internal dari TensorFlow Lite / MediaPipe WASM agar konsol bersih
+    const _origConsoleError = console.error;
+    console.error = function (...args) {
+      const msg = args.map((a) => String(a)).join(" ");
+      if (msg.includes("TensorFlow Lite") || msg.includes("XNNPACK") || msg.startsWith("INFO:")) {
+        return;
+      }
+      _origConsoleError.apply(console, args);
+    };
+  </script>
 
   <script type="module">
     import {
@@ -459,18 +523,22 @@
     const maskCanvas = document.createElement("canvas");
     const maskCtx = maskCanvas.getContext("2d");
 
+    // Durasi aktif seragam 1.0 detik (1000ms) lalu fade-out perlahan
+    const UNIFIED_STAY_MS = 1000;
+    const REQUIRED_CONFIRM_FRAMES = 3;
+
     const state = {
       running: false,
       modelsReady: false,
       beautyEnabled: true,
       skeletonEnabled: true,
       soundEnabled: true,
-      noseSlimStrength: 0.40,
+      noseSlimStrength: 0.20, // Default 20%
       activeReaction: null,
       reactionExpiresAt: 0,
-      reactionDuration: 0,
       effectFade: 0,
-      heartFade: 0,
+      candidateGesture: null,
+      candidateFrames: 0,
       heartOrigins: [],
       particles: [],
       rainDrops: [],
@@ -494,9 +562,13 @@
     const terminalLog = document.getElementById("terminalLog");
     const holdTimerLabel = document.getElementById("holdTimerLabel");
     const activeGestureHud = document.getElementById("activeGestureHud");
+    const beautyHud = document.getElementById("beautyHud");
     const fpsCounter = document.getElementById("fpsCounter");
     const faceCounter = document.getElementById("faceCounter");
     const handCounter = document.getElementById("handCounter");
+    const noseRatioLabel = document.getElementById("noseRatioLabel");
+    const noseAlarSlider = document.getElementById("noseAlarSlider");
+    const noseSliderValue = document.getElementById("noseSliderValue");
 
     let lastLogTime = 0;
     function pushTrace(html, force = false) {
@@ -567,17 +639,20 @@
       }
     }
 
+    // =========================================================================
+    // 1. REAKSI HUJAN DERAS + AWAN MENDUNG + PETIR (THUMBS_DOWN_RAIN)
+    // =========================================================================
     function initRainSystem(w, h) {
       state.rainDrops = [];
-      for (let i = 0; i < 260; i++) {
-        const layer = i % 2 === 0 ? 1 : 0.65;
+      for (let i = 0; i < 280; i++) {
+        const layer = i % 2 === 0 ? 1 : 0.68;
         state.rainDrops.push({
-          x: Math.random() * (w + 160) - 80,
+          x: Math.random() * (w + 180) - 90,
           y: Math.random() * h,
-          len: (24 + Math.random() * 26) * layer,
-          speed: (18 + Math.random() * 14) * layer,
-          alpha: (0.58 + Math.random() * 0.35) * layer,
-          width: layer === 1 ? 2.1 : 1.3
+          len: (26 + Math.random() * 28) * layer,
+          speed: (19 + Math.random() * 14) * layer,
+          alpha: (0.65 + Math.random() * 0.35) * layer,
+          width: layer === 1 ? 2.2 : 1.4
         });
       }
     }
@@ -634,19 +709,19 @@
         state.lightningFlash *= 0.82;
       }
 
-      if (now > state.nextLightningAt && alpha > 0.5) {
+      if (now > state.nextLightningAt && alpha > 0.35) {
         spawnLightningBolt(w, h);
-        state.nextLightningAt = now + 1100 + Math.random() * 1900;
+        state.nextLightningAt = now + 420 + Math.random() * 650;
       }
 
       const drift = Math.sin(now * 0.0007) * 18;
       const cloudClusters = [
-        { x: w * 0.08 + drift, y: h * 0.04, r: 95, tone: "#1c2533" },
-        { x: w * 0.22 + drift, y: h * 0.11, r: 125, tone: "#151d29" },
+        { x: w * 0.08 + drift, y: h * 0.03, r: 95, tone: "#1c2533" },
+        { x: w * 0.22 + drift, y: h * 0.12, r: 128, tone: "#151d29" },
         { x: w * 0.36 + drift, y: h * 0.03, r: 105, tone: "#232e3f" },
-        { x: w * 0.52 + drift, y: h * 0.13, r: 138, tone: "#121924" },
-        { x: w * 0.68 + drift, y: h * 0.05, r: 112, tone: "#1e2838" },
-        { x: w * 0.84 + drift, y: h * 0.10, r: 128, tone: "#161e2b" },
+        { x: w * 0.52 + drift, y: h * 0.14, r: 142, tone: "#121924" },
+        { x: w * 0.68 + drift, y: h * 0.04, r: 112, tone: "#1e2838" },
+        { x: w * 0.84 + drift, y: h * 0.11, r: 130, tone: "#161e2b" },
         { x: w * 0.96 + drift, y: h * 0.03, r: 96, tone: "#202b3b" }
       ];
 
@@ -668,7 +743,7 @@
         drop.y += drop.speed;
         if (drop.y > h + 30) {
           drop.y = -30;
-          drop.x = Math.random() * (w + 140) - 40;
+          drop.x = Math.random() * (w + 160) - 50;
         }
         ctx.strokeStyle = `rgba(255, 255, 255, ${drop.alpha})`;
         ctx.lineWidth = drop.width;
@@ -699,6 +774,9 @@
       ctx.restore();
     }
 
+    // =========================================================================
+    // 2. REAKSI HATI DUA TANGAN (TWO_HAND_HEART)
+    // =========================================================================
     function spawnHeartBurst(origins, w, h) {
       const sources = origins && origins.length > 0 ? origins : [{ x: w * 0.5, y: h * 0.55 }];
       for (const src of sources) {
@@ -712,7 +790,7 @@
             vy: Math.sin(angle) * speed - 1.2,
             size: 12 + Math.random() * 16,
             life: 1.0,
-            decay: 0.018 + Math.random() * 0.012,
+            decay: 0.02 + Math.random() * 0.012,
             hue: 330 + Math.random() * 28
           });
         }
@@ -752,16 +830,19 @@
       ctx.restore();
     }
 
+    // =========================================================================
+    // 3. REAKSI DJ DISKOTIK 3D DENGAN SEGMENTASI TUBUH PENUH (METAL_DISCO)
+    // =========================================================================
     function drawDisco3DWithBody(w, h, alpha, now) {
       if (alpha <= 0.01) return;
 
       ctx.save();
       ctx.globalAlpha = alpha;
 
-      const strobe = 0.5 + 0.5 * Math.sin(now * 0.024);
+      const strobe = 0.5 + 0.5 * Math.sin(now * 0.028);
       const hueBase = (now * 0.16) % 360;
 
-      ctx.fillStyle = `hsla(${hueBase}, 85%, 8%, ${0.58 * alpha})`;
+      ctx.fillStyle = `hsla(${hueBase}, 85%, 8%, ${0.62 * alpha})`;
       ctx.fillRect(0, 0, w, h);
 
       ctx.save();
@@ -769,25 +850,25 @@
       const beamCount = 9;
       for (let i = 0; i < beamCount; i++) {
         const originX = (w / (beamCount - 1)) * i;
-        const swing = Math.sin(now * 0.0065 + i * 1.1) * (w * 0.32);
+        const swing = Math.sin(now * 0.0068 + i * 1.1) * (w * 0.34);
         const targetX = originX + swing;
         const beamHue = (hueBase + i * 42) % 360;
 
         const beamGrad = ctx.createLinearGradient(originX, 0, targetX, h);
-        beamGrad.addColorStop(0, `hsla(${beamHue}, 100%, 65%, ${0.65 * strobe + 0.2})`);
+        beamGrad.addColorStop(0, `hsla(${beamHue}, 100%, 65%, ${0.74 * strobe + 0.2})`);
         beamGrad.addColorStop(1, `hsla(${beamHue}, 100%, 50%, 0)`);
 
         ctx.fillStyle = beamGrad;
         ctx.beginPath();
-        ctx.moveTo(originX - 18, 0);
-        ctx.lineTo(originX + 18, 0);
-        ctx.lineTo(targetX + 115, h);
-        ctx.lineTo(targetX - 115, h);
+        ctx.moveTo(originX - 24, 0);
+        ctx.lineTo(originX + 24, 0);
+        ctx.lineTo(targetX + 130, h);
+        ctx.lineTo(targetX - 130, h);
         ctx.closePath();
         ctx.fill();
 
-        ctx.strokeStyle = `hsla(${beamHue}, 100%, 82%, ${0.75 * strobe + 0.15})`;
-        ctx.lineWidth = 4.5;
+        ctx.strokeStyle = `hsla(${beamHue}, 100%, 84%, ${0.85 * strobe + 0.15})`;
+        ctx.lineWidth = 5.5;
         ctx.beginPath();
         ctx.moveTo(originX, 0);
         ctx.lineTo(targetX, h);
@@ -831,8 +912,8 @@
         personLayerCtx.globalCompositeOperation = "source-over";
 
         ctx.save();
-        ctx.shadowColor = `hsla(${(hueBase + 180) % 360}, 100%, 62%, 0.9)`;
-        ctx.shadowBlur = 22;
+        ctx.shadowColor = `hsla(${(hueBase + 180) % 360}, 100%, 62%, 0.92)`;
+        ctx.shadowBlur = 24;
         ctx.drawImage(personLayerCanvas, 0, 0, w, h);
         ctx.restore();
       }
@@ -841,14 +922,14 @@
       ctx.globalCompositeOperation = "lighter";
       const frontBeamX = w * 0.5 + Math.sin(now * 0.009) * (w * 0.42);
       const frontGrad = ctx.createLinearGradient(w * 0.5, 0, frontBeamX, h);
-      frontGrad.addColorStop(0, `hsla(${(hueBase + 90) % 360}, 100%, 75%, ${0.38 * strobe})`);
+      frontGrad.addColorStop(0, `hsla(${(hueBase + 90) % 360}, 100%, 75%, ${0.42 * strobe})`);
       frontGrad.addColorStop(1, "rgba(255,255,255,0)");
       ctx.fillStyle = frontGrad;
       ctx.beginPath();
-      ctx.moveTo(w * 0.5 - 12, 0);
-      ctx.lineTo(w * 0.5 + 12, 0);
-      ctx.lineTo(frontBeamX + 75, h);
-      ctx.lineTo(frontBeamX - 75, h);
+      ctx.moveTo(w * 0.5 - 14, 0);
+      ctx.lineTo(w * 0.5 + 14, 0);
+      ctx.lineTo(frontBeamX + 80, h);
+      ctx.lineTo(frontBeamX - 80, h);
       ctx.closePath();
       ctx.fill();
       ctx.restore();
@@ -856,29 +937,47 @@
       ctx.restore();
     }
 
-    function applyNoseSlimming(landmarks, w, h, strength) {
-      if (!landmarks || landmarks.length < 400 || strength <= 0) return;
+    // =========================================================================
+    // 4. PENGECIL KHUSUS CUPING HIDUNG (ALA NASI) — DEFAULT 20%
+    // Tidak mengecilkan batang hidung atas, tidak menarik bibir atas maupun pipi.
+    // =========================================================================
+    function applyNoseAlarShrink(landmarks, w, h, strength) {
+      if (!landmarks || landmarks.length < 435 || strength <= 0.001) return;
 
-      const noseTip = landmarks[4];
-      const leftAlar = landmarks[129];
-      const rightAlar = landmarks[358];
-      const noseBridge = landmarks[6];
+      // Landmark khusus cuping hidung kiri & kanan (ala nasi) dan bagian bawah hidung
+      const noseTip = landmarks[4];       // Ujung hidung
+      const subnasale = landmarks[2];     // Dasar bawah hidung (tepat di atas filtrum)
+      const leftAlarOuter = landmarks[129];  // Tepi luar cuping hidung kiri
+      const leftAlarMid = landmarks[49];     // Lengkung cuping hidung kiri
+      const leftAlarBase = landmarks[209];   // Dasar cuping hidung kiri
+      const rightAlarOuter = landmarks[358]; // Tepi luar cuping hidung kanan
+      const rightAlarMid = landmarks[279];   // Lengkung cuping hidung kanan
+      const rightAlarBase = landmarks[429];  // Dasar cuping hidung kanan
 
-      const tipX = (1 - noseTip.x) * w;
+      const lX = ((1 - leftAlarOuter.x) * 0.5 + (1 - leftAlarMid.x) * 0.3 + (1 - leftAlarBase.x) * 0.2) * w;
+      const rX = ((1 - rightAlarOuter.x) * 0.5 + (1 - rightAlarMid.x) * 0.3 + (1 - rightAlarBase.x) * 0.2) * w;
+
       const tipY = noseTip.y * h;
-      const bridgeY = noseBridge.y * h;
+      const baseY = subnasale.y * h;
+      const alarY = ((leftAlarOuter.y + rightAlarOuter.y) * 0.5) * h;
 
-      const lX = (1 - leftAlar.x) * w;
-      const rX = (1 - rightAlar.x) * w;
-      const noseCenterX = (lX + rX) * 0.5;
-      const halfSpan = Math.max(14, Math.abs(rX - lX) * 0.85);
+      // Pusat tarikan tepat di tengah antara cuping kiri dan cuping kanan
+      const alarCenterX = (lX + rX) * 0.5;
+      const alarCenterY = alarY * 0.55 + tipY * 0.30 + baseY * 0.15;
 
-      const boxX = Math.max(0, Math.floor(noseCenterX - halfSpan * 1.45));
-      const boxY = Math.max(0, Math.floor(bridgeY - 8));
-      const boxW = Math.min(w - boxX, Math.ceil(halfSpan * 2.9));
-      const boxH = Math.min(h - boxY, Math.ceil((tipY - bridgeY) + halfSpan * 1.1));
+      const alarHalfW = Math.max(10, Math.abs(rX - lX) * 0.5);
+      const lowerNoseH = Math.max(8, Math.abs(baseY - tipY));
 
-      if (boxW < 12 || boxH < 12) return;
+      // Radius elips yang ketat membungkus cuping hidung saja (batang atas & bibir luar aman)
+      const radiusX = alarHalfW * 1.48;
+      const radiusY = Math.max(alarHalfW * 0.88, lowerNoseH * 1.45);
+
+      const boxX = Math.max(0, Math.floor(alarCenterX - radiusX - 2));
+      const boxY = Math.max(0, Math.floor(alarCenterY - radiusY - 2));
+      const boxW = Math.min(w - boxX, Math.ceil(radiusX * 2 + 4));
+      const boxH = Math.min(h - boxY, Math.ceil(radiusY * 2 + 4));
+
+      if (boxW < 8 || boxH < 8) return;
 
       if (noseWorkCanvas.width !== boxW || noseWorkCanvas.height !== boxH) {
         noseWorkCanvas.width = boxW;
@@ -891,36 +990,49 @@
 
       const src = srcImg.data;
       const dst = dstImg.data;
-      const localCenterX = noseCenterX - boxX;
-      const localCenterY = (bridgeY + tipY) * 0.5 - boxY;
-      const radiusX = boxW * 0.48;
-      const radiusY = boxH * 0.5;
+      const localCenterX = alarCenterX - boxX;
+      const localCenterY = alarCenterY - boxY;
 
       for (let y = 0; y < boxH; y++) {
-        const dy = (y - localCenterY) / radiusY;
-        const dy2 = dy * dy;
+        const dy = y - localCenterY;
+        const ny = dy / radiusY;
+        const ny2 = ny * ny;
+
         for (let x = 0; x < boxW; x++) {
           const dx = x - localCenterX;
           const nx = dx / radiusX;
-          const dist2 = nx * nx + dy2;
+          const dist2 = nx * nx + ny2;
           const dstIdx = (y * boxW + x) * 4;
 
           if (dist2 < 1.0) {
             const t = 1.0 - dist2;
-            const smoothFalloff = t * t * (3.0 - 2.0 * t);
-            const pullOutwardFactor = 1.0 + strength * smoothFalloff;
-            const srcX = localCenterX + dx * pullOutwardFactor;
+            const falloff = t * t * (3.0 - 2.0 * t);
+
+            // Tarik cuping hidung kiri & kanan masuk ke dalam + sedikit kompresi vertikal ujung cuping
+            const shrinkFactorX = 1.0 + strength * falloff;
+            const shrinkFactorY = 1.0 + strength * 0.35 * falloff;
+
+            const srcX = localCenterX + dx * shrinkFactorX;
+            const srcY = localCenterY + dy * shrinkFactorY;
 
             const x0 = Math.max(0, Math.min(boxW - 1, Math.floor(srcX)));
             const x1 = Math.max(0, Math.min(boxW - 1, x0 + 1));
+            const y0 = Math.max(0, Math.min(boxH - 1, Math.floor(srcY)));
+            const y1 = Math.max(0, Math.min(boxH - 1, y0 + 1));
+
             const fx = srcX - x0;
+            const fy = srcY - y0;
 
-            const idx0 = (y * boxW + x0) * 4;
-            const idx1 = (y * boxW + x1) * 4;
+            const idx00 = (y0 * boxW + x0) * 4;
+            const idx10 = (y0 * boxW + x1) * 4;
+            const idx01 = (y1 * boxW + x0) * 4;
+            const idx11 = (y1 * boxW + x1) * 4;
 
-            dst[dstIdx]     = src[idx0]     * (1 - fx) + src[idx1]     * fx;
-            dst[dstIdx + 1] = src[idx0 + 1] * (1 - fx) + src[idx1 + 1] * fx;
-            dst[dstIdx + 2] = src[idx0 + 2] * (1 - fx) + src[idx1 + 2] * fx;
+            for (let c = 0; c < 3; c++) {
+              const topVal = src[idx00 + c] * (1 - fx) + src[idx10 + c] * fx;
+              const botVal = src[idx01 + c] * (1 - fx) + src[idx11 + c] * fx;
+              dst[dstIdx + c] = topVal * (1 - fy) + botVal * fy;
+            }
             dst[dstIdx + 3] = 255;
           } else {
             dst[dstIdx]     = src[dstIdx];
@@ -936,7 +1048,7 @@
     }
 
     function applyFaceBeauty(landmarks, w, h) {
-      if (!landmarks || landmarks.length < 400) return;
+      if (!landmarks || landmarks.length < 435) return;
 
       const forehead = landmarks[10];
       const chin = landmarks[152];
@@ -973,7 +1085,7 @@
       }
       ctx.restore();
 
-      applyNoseSlimming(landmarks, w, h, state.noseSlimStrength);
+      applyNoseAlarShrink(landmarks, w, h, state.noseSlimStrength);
     }
 
     const HAND_CONNECTIONS = [
@@ -1007,19 +1119,74 @@
       ctx.restore();
     }
 
+    // =========================================================================
+    // 5. VALIDASI GESTUR TANGAN SUPER KETAT (BERBASIS SKALA PALM_SIZE)
+    // =========================================================================
+    function dist2D(a, b, w, h) {
+      return Math.hypot((a.x - b.x) * w, (a.y - b.y) * h);
+    }
+
+    function getPalmSize(lm, w, h) {
+      const wristToMiddle = dist2D(lm[0], lm[9], w, h);
+      const indexToPinky = dist2D(lm[5], lm[17], w, h);
+      return Math.max(18, (wristToMiddle + indexToPinky) * 0.5);
+    }
+
+    // Mengecek apakah jari benar-benar lurus memanjang ke atas (y mengecil)
+    function isFingerExtendedUp(lm, tipIdx, pipIdx, mcpIdx, w, h) {
+      const wrist = lm[0];
+      const tip = lm[tipIdx];
+      const pip = lm[pipIdx];
+      const mcp = lm[mcpIdx];
+
+      const tipToWrist = dist2D(tip, wrist, w, h);
+      const pipToWrist = dist2D(pip, wrist, w, h);
+      const mcpToWrist = dist2D(mcp, wrist, w, h);
+
+      const strictlyUp = tip.y < pip.y && pip.y < mcp.y;
+      const strictlyStraight = tipToWrist > pipToWrist * 1.18 && pipToWrist > mcpToWrist * 1.05;
+      return strictlyUp && strictlyStraight;
+    }
+
+    // Mengecek apakah jari tertekuk rapat ke dalam telapak tangan
+    function isFingerCurled(lm, tipIdx, pipIdx, mcpIdx, w, h) {
+      const wrist = lm[0];
+      const tip = lm[tipIdx];
+      const pip = lm[pipIdx];
+      const mcp = lm[mcpIdx];
+
+      const tipToWrist = dist2D(tip, wrist, w, h);
+      const pipToWrist = dist2D(pip, wrist, w, h);
+      const tipToMcp = dist2D(tip, mcp, w, h);
+      const pipToMcp = dist2D(pip, mcp, w, h);
+
+      return tipToWrist < pipToWrist * 1.02 && tipToMcp < pipToMcp * 1.15;
+    }
+
     function detectGestureFromHands(hands, w, h) {
       if (!hands || hands.length === 0) return null;
 
+      // A. Cek HATI DUA TANGAN (🫶 TWO_HAND_HEART)
       if (hands.length >= 2) {
         for (let i = 0; i < hands.length; i++) {
           for (let j = i + 1; j < hands.length; j++) {
             const h1 = hands[i];
             const h2 = hands[j];
-            const idxDist = Math.hypot((h1[8].x - h2[8].x) * w, (h1[8].y - h2[8].y) * h);
-            const thmDist = Math.hypot((h1[4].x - h2[4].x) * w, (h1[4].y - h2[4].y) * h);
-            const threshold = Math.min(w, h) * 0.14;
+            const palmAvg = (getPalmSize(h1, w, h) + getPalmSize(h2, w, h)) * 0.5;
 
-            if (idxDist < threshold && thmDist < threshold) {
+            const idxDist = dist2D(h1[8], h2[8], w, h);
+            const thmDist = dist2D(h1[4], h2[4], w, h);
+            const wristDist = dist2D(h1[0], h2[0], w, h);
+
+            const avgIndexY = (h1[8].y + h2[8].y) * 0.5 * h;
+            const avgThumbY = (h1[4].y + h2[4].y) * 0.5 * h;
+
+            // Telunjuk bersentuhan di atas, jempol bersentuhan di bawah, pergelangan terpisah wajar
+            const tipsTouching = idxDist < palmAvg * 0.45 && thmDist < palmAvg * 0.45;
+            const heartVerticalShape = avgIndexY < avgThumbY - palmAvg * 0.25;
+            const wristsSeparated = wristDist > palmAvg * 0.6;
+
+            if (tipsTouching && heartVerticalShape && wristsSeparated) {
               const cx = (1 - (h1[8].x + h2[8].x + h1[4].x + h2[4].x) * 0.25) * w;
               const cy = ((h1[8].y + h2[8].y + h1[4].y + h2[4].y) * 0.25) * h;
               return { type: "TWO_HAND_HEART", origins: [{ x: cx, y: cy }] };
@@ -1028,23 +1195,43 @@
         }
       }
 
+      // B. Cek gestur satu tangan (METAL_DISCO 🤘 & THUMBS_DOWN_RAIN 👎)
       for (const lm of hands) {
-        const indexExtended = lm[8].y < lm[6].y;
-        const middleCurled = lm[12].y > lm[10].y;
-        const ringCurled = lm[16].y > lm[14].y;
-        const pinkyExtended = lm[20].y < lm[18].y;
+        const palm = getPalmSize(lm, w, h);
 
-        if (indexExtended && pinkyExtended && middleCurled && ringCurled) {
+        // 1. SIMBOL METAL / ROCK (🤘): Telunjuk & Kelingking lurus ke atas; Tengah & Manis tertekuk penuh
+        const indexUp = isFingerExtendedUp(lm, 8, 6, 5, w, h);
+        const pinkyUp = isFingerExtendedUp(lm, 20, 18, 17, w, h);
+        const middleCurled = isFingerCurled(lm, 12, 10, 9, w, h);
+        const ringCurled = isFingerCurled(lm, 16, 14, 13, w, h);
+        const thumbNotDown = lm[4].y < lm[0].y; // Jempol tidak mengarah ke bawah
+
+        if (indexUp && pinkyUp && middleCurled && ringCurled && thumbNotDown) {
           return { type: "METAL_DISCO", origins: [] };
         }
 
-        const thumbDown = lm[4].y > lm[3].y && lm[4].y > lm[2].y && lm[4].y > lm[0].y + 0.06;
-        const fingersFolded =
-          Math.abs(lm[8].x - lm[5].x) < 0.08 &&
-          Math.abs(lm[12].x - lm[9].x) < 0.08 &&
-          Math.abs(lm[16].x - lm[13].x) < 0.08;
+        // 2. JEMPOL KE BAWAH (👎): Jempol mengarah vertikal ke bawah & semua 4 jari lain tertekuk rapat
+        const thumbTip = lm[4];
+        const thumbIp = lm[3];
+        const thumbMcp = lm[2];
+        const wrist = lm[0];
+        const indexMcp = lm[5];
 
-        if (thumbDown && fingersFolded) {
+        const thumbDx = Math.abs((thumbTip.x - thumbMcp.x) * w);
+        const thumbDy = (thumbTip.y - thumbMcp.y) * h;
+
+        const thumbPointingDown =
+          thumbTip.y > thumbIp.y &&
+          thumbIp.y > thumbMcp.y &&
+          thumbTip.y * h > wrist.y * h + palm * 0.28 &&
+          thumbTip.y * h > indexMcp.y * h + palm * 0.35 &&
+          thumbDy > thumbDx * 1.3 &&
+          dist2D(thumbTip, indexMcp, w, h) > palm * 0.55;
+
+        const indexCurled = isFingerCurled(lm, 8, 6, 5, w, h);
+        const allFourCurled = indexCurled && middleCurled && ringCurled && isFingerCurled(lm, 20, 18, 17, w, h);
+
+        if (thumbPointingDown && allFourCurled) {
           return { type: "THUMBS_DOWN_RAIN", origins: [] };
         }
       }
@@ -1054,22 +1241,20 @@
 
     function triggerReaction(type, origins = []) {
       const now = performance.now();
-      const duration = type === "TWO_HAND_HEART" ? 1000 : 5000;
       const isNew = state.activeReaction !== type || now > state.reactionExpiresAt;
 
       state.activeReaction = type;
-      state.reactionDuration = duration;
-      state.reactionExpiresAt = now + duration;
+      state.reactionExpiresAt = now + UNIFIED_STAY_MS;
       if (origins.length > 0) state.heartOrigins = origins;
 
       if (type === "TWO_HAND_HEART") {
-        spawnHeartBurst(state.heartOrigins, canvas.width, canvas.height);
+        spawnHeartBurst(state.heartOrigins, canvas.width || 640, canvas.height || 360);
       }
 
       if (isNew) {
         playFxSound(type);
         pushTrace(
-          `<span class="log-kw">triggerReaction</span>(<span class="log-str">"${type}"</span>, <span class="log-num">${duration}ms</span>)`,
+          `<span class="log-kw">triggerReaction</span>(<span class="log-str">"${type}"</span>, <span class="log-num">${UNIFIED_STAY_MS}ms</span>)`,
           true
         );
       }
@@ -1093,8 +1278,8 @@
           },
           runningMode: "VIDEO",
           numHands: 6,
-          minHandDetectionConfidence: 0.55,
-          minTrackingConfidence: 0.55
+          minHandDetectionConfidence: 0.65,
+          minTrackingConfidence: 0.65
         });
 
         faceLandmarker = await FaceLandmarker.createFromOptions(vision, {
@@ -1104,22 +1289,34 @@
           },
           runningMode: "VIDEO",
           numFaces: 4,
-          minFaceDetectionConfidence: 0.55,
-          minTrackingConfidence: 0.55
+          minFaceDetectionConfidence: 0.6,
+          minTrackingConfidence: 0.6
         });
 
-        imageSegmenter = await ImageSegmenter.createFromOptions(vision, {
-          baseOptions: {
-            modelAssetPath: "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite",
-            delegate: "CPU"
-          },
-          runningMode: "VIDEO",
-          outputCategoryMask: false,
-          outputConfidenceMasks: true
-        });
+        try {
+          imageSegmenter = await ImageSegmenter.createFromOptions(vision, {
+            baseOptions: {
+              modelAssetPath: "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite",
+              delegate: "GPU"
+            },
+            runningMode: "VIDEO",
+            outputCategoryMask: false,
+            outputConfidenceMasks: true
+          });
+        } catch (_) {
+          imageSegmenter = await ImageSegmenter.createFromOptions(vision, {
+            baseOptions: {
+              modelAssetPath: "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite",
+              delegate: "CPU"
+            },
+            runningMode: "VIDEO",
+            outputCategoryMask: false,
+            outputConfidenceMasks: true
+          });
+        }
 
         state.modelsReady = true;
-        pushTrace(`<span class="log-fn">modelsReady</span> = <span class="log-num">true</span> <span class="log-dim">// GPU + Multi-User Active</span>`, true);
+        pushTrace(`<span class="log-fn">modelsReady</span> = <span class="log-num">true</span>`, true);
       } catch (err) {
         pushTrace(`<span class="log-kw">ERR_INIT</span>: <span class="log-str">${err.message}</span>`, true);
       }
@@ -1150,7 +1347,7 @@
           const faceRes = faceLandmarker.detectForVideo(video, now);
           state.latestFaces = faceRes.faceLandmarks || [];
         }
-        if (imageSegmenter && (state.activeReaction === "METAL_DISCO" || state.effectFade > 0.05)) {
+        if (imageSegmenter && (state.activeReaction === "METAL_DISCO" || state.effectFade > 0.02)) {
           try {
             imageSegmenter.segmentForVideo(video, now, (res) => {
               if (res.confidenceMasks && res.confidenceMasks.length > 0) {
@@ -1166,9 +1363,22 @@
         faceCounter.textContent = state.latestFaces.length;
         handCounter.textContent = state.latestHands.length;
 
+        // Debounce minimal 3 frame berturut-turut untuk gestur yang sama agar anti-salah deteksi
         const detected = detectGestureFromHands(state.latestHands, w, h);
         if (detected) {
-          triggerReaction(detected.type, detected.origins);
+          if (state.candidateGesture === detected.type) {
+            state.candidateFrames += 1;
+          } else {
+            state.candidateGesture = detected.type;
+            state.candidateFrames = 1;
+          }
+
+          if (state.candidateFrames >= REQUIRED_CONFIRM_FRAMES) {
+            triggerReaction(detected.type, detected.origins);
+          }
+        } else {
+          state.candidateGesture = null;
+          state.candidateFrames = 0;
         }
       }
 
@@ -1184,11 +1394,12 @@
         }
       }
 
+      // Durasi seragam: 1.0s aktif lalu fade-out perlahan (~0.024 per frame)
       const remaining = Math.max(0, state.reactionExpiresAt - now);
       if (remaining > 0 && state.activeReaction) {
         holdTimerLabel.textContent = `hold: ${(remaining / 1000).toFixed(1)}s`;
         activeGestureHud.textContent = `STATE: ${state.activeReaction}`;
-        state.effectFade = Math.min(1, state.effectFade + 0.14);
+        state.effectFade = Math.min(1, state.effectFade + 0.18);
 
         if (state.activeReaction === "TWO_HAND_HEART" && Math.random() < 0.45) {
           spawnHeartBurst(state.heartOrigins, w, h);
@@ -1196,7 +1407,7 @@
       } else {
         holdTimerLabel.textContent = "hold: 0.0s";
         activeGestureHud.textContent = "STATE: IDLE_SCANNING";
-        state.effectFade = Math.max(0, state.effectFade - 0.08);
+        state.effectFade = Math.max(0, state.effectFade - 0.024);
         if (state.effectFade === 0) state.activeReaction = null;
       }
 
@@ -1210,8 +1421,9 @@
       drawHandSkeletons(state.latestHands, w, h);
 
       if (state.latestHands.length > 0 || state.latestFaces.length > 0) {
+        const pct = Math.round(state.noseSlimStrength * 100);
         pushTrace(
-          `<span class="log-fn">trackFrame</span>({ <span class="log-dim">faces:</span> <span class="log-num">${state.latestFaces.length}</span>, <span class="log-dim">hands:</span> <span class="log-num">${state.latestHands.length}</span>, <span class="log-dim">noseSlim:</span> <span class="log-str">"-40%"</span> })`
+          `<span class="log-fn">trackFrame</span>({ <span class="log-dim">faces:</span> <span class="log-num">${state.latestFaces.length}</span>, <span class="log-dim">hands:</span> <span class="log-num">${state.latestHands.length}</span>, <span class="log-dim">noseAlar:</span> <span class="log-str">"-${pct}%"</span> })`
         );
       }
 
@@ -1260,6 +1472,21 @@
       pushTrace(`<span class="log-fn">cameraStream</span>.<span class="log-kw">stop</span>()`, true);
     }
 
+    function updateBeautyHudText() {
+      const pct = Math.round(state.noseSlimStrength * 100);
+      noseRatioLabel.textContent = `-${pct}%`;
+      noseSliderValue.textContent = `${pct}%`;
+      beautyHud.textContent = state.beautyEnabled
+        ? `SHADER: FRESH_SKIN + NOSE_ALAR(-${pct}%)`
+        : "SHADER: BYPASSED";
+    }
+
+    noseAlarSlider.addEventListener("input", (e) => {
+      const val = Number(e.target.value);
+      state.noseSlimStrength = val / 100;
+      updateBeautyHudText();
+    });
+
     document.getElementById("startCameraHeroBtn").addEventListener("click", startCamera);
     document.getElementById("toggleCameraBtn").addEventListener("click", () => {
       state.running ? stopCamera() : startCamera();
@@ -1269,9 +1496,7 @@
       state.beautyEnabled = !state.beautyEnabled;
       e.target.textContent = `FILTER WAJAH: ${state.beautyEnabled ? "ON" : "OFF"}`;
       e.target.classList.toggle("active-toggle", state.beautyEnabled);
-      document.getElementById("beautyHud").textContent = state.beautyEnabled
-        ? "SHADER: FRESH_SKIN + NOSE_SLIM(-40%)"
-        : "SHADER: BYPASSED";
+      updateBeautyHudText();
     });
 
     document.getElementById("toggleSkeletonBtn").addEventListener("click", (e) => {
